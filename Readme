@@ -1,0 +1,31 @@
+===============================================================================
+一个简单的 Web 服务器：HTTP 请求解析器、HTTP 响应构建器，以及由双链表和哈希表组成的 LRU 缓存（自动缓存最近访问的文件，提高性能）
+===============================================================================
+
+## 项目结构
+WebCacheServer/
+├── server.c          # 主服务器程序（HTTP请求处理）
+├── cache.c           # LRU缓存实现
+├── cache.h           # 缓存接口定义
+├── hashtable.c       # 哈希表实现
+├── hashtable.h       # 哈希表接口
+├── llist.c           # 链表实现
+├── llist.h           # 链表接口
+├── file.c            # 文件加载工具
+├── file.h            # 文件接口
+├── mime.c            # MIME类型识别
+├── mime.h            # MIME接口
+├── net.c             # 网络工具函数
+├── net.h             # 网络接口
+├── serverfiles/      # 服务器错误页面目录
+│   └── 404.html      # 自定义404错误页面
+├── serverroot/       # Web根目录
+│   ├── index.html    # 默认首页
+│   └── ...           # 其他静态文件
+└── Makefile          # 编译配置文件
+
+http://localhost:3490/
+http://localhost:3490/d20 返回1-20的随机数
+
+## Resource
+https://ianyepan.github.io/posts/c-web-server/
